@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""One Line: The Fridge at Midnight — make.fun entry."""
+
+import os
+import stat
+from pathlib import Path
+
+LINE = (
+    "Standing in my socks under the fridge light at midnight, "
+    "I confess everything to the cold pizza, then eat the evidence."
+)
+OUTPUT_PATH = Path("/output/entry.txt")
+MAX_CHARS = 280
+
+
+def validate(line: str) -> None:
+    assert line, "line must not be empty"
+    assert line == line.strip(), "line must not be padded"
+    assert "\n" not in line and "\r" not in line, "line must be one line"
+    assert len(line) <= MAX_CHARS, f"line exceeds {MAX_CHARS} characters"
+
+
+def main() -> None:
+    validate(LINE)
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(LINE + "\n", encoding="utf-8")
+    os.chmod(OUTPUT_PATH, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+
+
+if __name__ == "__main__":
+    main()
