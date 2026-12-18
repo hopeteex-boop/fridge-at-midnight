@@ -17,6 +17,8 @@ def validate(line: str) -> None:
     assert line, "line must not be empty"
     assert line == line.strip(), "line must not be padded"
     assert "\n" not in line and "\r" not in line, "line must be one line"
+    assert "  " not in line, "line must not contain double spaces"
+    assert line[-1] in ".!?", "line must end with sentence punctuation"
     assert len(line) <= MAX_CHARS, f"line exceeds {MAX_CHARS} characters"
 
 
